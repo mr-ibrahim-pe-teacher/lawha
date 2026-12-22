@@ -1,5 +1,5 @@
 // يحفظ اللوح على الجهاز ليعمل بلا إنترنت، ويحدّثه عند توفر نسخة جديدة
-const V='lawha-d44ccf2206',FILES=['./','manifest.webmanifest','icon-192.png','icon-180.png'];
+const V='lawha-c07cc6a67d',FILES=['./','manifest.webmanifest','icon-192.png','icon-180.png'];
 addEventListener('install',e=>{skipWaiting();e.waitUntil(caches.open(V).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:'reload'})))))});
 addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('lawha-')&&n!==V).map(n=>caches.delete(n)))).then(()=>clients.claim())));
 addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==location.origin)return;const page=r.mode==='navigate'&&!r.url.includes('lawha_taktikiya');e.respondWith(caches.match(page?'./':r,{ignoreSearch:true}).then(h=>h||fetch(r)))});
